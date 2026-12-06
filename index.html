@@ -4,203 +4,281 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Digital Strategy Workshop · MRKT 441</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #F5FAF8;
-    --surface: #FFFFFF;
-    --surface-alt: #E1F5EE;
-    --border: rgba(0,0,0,0.12);
-    --text: #04342C;
-    --text-secondary: #0F6E56;
-    --text-muted: #666;
-    --accent: #1D9E75;
-    --accent-dark: #085041;
-    --coral: #FAECE7;
-    --coral-border: #F0997B;
-    --coral-text: #712B13;
-    --coral-accent: #993C1D;
-    --danger: #E24B4A;
+    --scarlet: #D00000;
+    --scarlet-dark: #A10000;
+    --cream: #FEFDFA;
+    --panel: #F6F2E9;
+    --ink: #1F1F1F;
+    --muted: #5C5C5C;
+    --line: #DDD6C8;
+    --ok: #2E7D32;
+    --warn: #B26A00;
+    --info: #1F5F99;
   }
   * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
   body {
     margin: 0;
-    padding: 2rem 1rem;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    background: var(--bg);
-    color: var(--text);
+    font-family: 'Source Sans 3', Arial, sans-serif;
+    background: var(--cream);
+    color: var(--ink);
     line-height: 1.5;
+    font-size: 16px;
   }
-  .container { max-width: 900px; margin: 0 auto; }
-  h1, h2, h3 { margin: 0; font-weight: 500; }
+  h1, h2, h3 { margin: 0; font-weight: 700; }
+  p { margin: 0 0 8px; }
+
+  /* Top bar */
+  .topbar { background: var(--scarlet); color: #fff; }
+  .topbar-inner {
+    max-width: 960px; margin: 0 auto; padding: 10px 16px;
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 4px 16px;
+  }
+  .tb-course { font-weight: 700; font-size: 16px; letter-spacing: 0.01em; }
+  .tb-act { font-weight: 600; font-size: 15px; }
+
+  .container { max-width: 960px; margin: 0 auto; padding: 20px 16px 40px; }
+
+  /* Cards */
+  .card { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 18px 20px; margin-bottom: 16px; }
+
+  /* Buttons: secondary by default, .btn-pri for primary */
   button {
-    background: var(--surface);
-    border: 0.5px solid var(--border);
-    border-radius: 8px;
-    padding: 8px 14px;
-    font-size: 14px;
-    font-family: inherit;
-    cursor: pointer;
-    color: var(--text);
-    transition: all 0.15s;
+    font-family: inherit; font-size: 15px; font-weight: 600;
+    background: #fff; color: var(--scarlet); border: 1px solid var(--scarlet);
+    border-radius: 8px; padding: 8px 14px; cursor: pointer;
   }
-  button:hover { background: var(--surface-alt); }
-  input, textarea {
-    font-family: inherit;
-    color: var(--text);
-  }
-  .hero {
-    background: var(--surface-alt);
-    border-radius: 12px;
-    padding: 1.5rem 1.75rem;
-    margin-bottom: 1.25rem;
-    display: grid;
-    grid-template-columns: 1fr auto;
-    gap: 1rem;
-    align-items: center;
-  }
-  .title { font-size: 26px; color: var(--text); }
-  .subtitle { font-size: 13px; color: var(--text-secondary); margin-top: 4px; }
+  button:hover { background: var(--panel); }
+  button:disabled { opacity: 0.5; cursor: not-allowed; }
+  .btn-pri { background: var(--scarlet); color: #fff; border-color: var(--scarlet); }
+  .btn-pri:hover { background: var(--scarlet-dark); border-color: var(--scarlet-dark); }
+  .btn-sm { font-size: 13px; padding: 5px 10px; }
+  button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 2px solid var(--info); outline-offset: 2px; }
+
+  /* Hero */
+  .hero { display: grid; grid-template-columns: 1fr auto; gap: 16px; align-items: start; }
+  .title { font-size: 28px; line-height: 1.2; }
+  .subtitle { font-size: 15px; color: var(--muted); margin-top: 4px; }
+  .flow { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 0; padding: 0; list-style: none; }
+  .flow li { font-size: 13px; font-weight: 600; background: var(--panel); border: 1px solid var(--line); border-radius: 999px; padding: 3px 10px; }
   .timer-box { text-align: right; }
-  .timer-label { font-size: 10px; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.08em; }
-  .timer { font-size: 32px; font-weight: 500; font-variant-numeric: tabular-nums; color: var(--text); }
-  .tabs {
-    display: flex; gap: 6px; overflow-x: auto;
-    margin-bottom: 1rem; padding-bottom: 4px;
-  }
+  .timer-label { font-size: 12px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+  .timer { font-size: 34px; font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1.1; }
+  .hero-btns { display: flex; gap: 6px; justify-content: flex-end; margin-top: 6px; }
+
+  /* Tip and example boxes */
+  .tip { background: var(--panel); border-left: 4px solid var(--info); border-radius: 6px; padding: 10px 14px; margin-bottom: 12px; font-size: 15px; }
+  .example { background: var(--panel); border-left: 4px solid var(--ok); border-radius: 6px; padding: 8px 12px; margin-bottom: 8px; font-size: 14px; }
+  .box-h { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 4px; }
+  .tip .box-h { color: var(--info); }
+  .example .box-h { color: var(--ok); }
+  .example .ex-text { white-space: pre-wrap; }
+  .tip dl { margin: 0; }
+  .tip dt { font-weight: 700; margin-top: 6px; }
+  .tip dt:first-child { margin-top: 0; }
+  .tip dd { margin: 0 0 0 0; }
+
+  /* Tabs */
+  .tabs-lbl { font-size: 13px; font-weight: 600; color: var(--muted); margin-bottom: 6px; }
+  .tabs { display: flex; gap: 6px; overflow-x: auto; margin-bottom: 16px; padding-bottom: 4px; }
   .tab {
-    flex: 0 0 auto;
-    padding: 10px 18px;
-    border-radius: 999px;
-    font-size: 13px; font-weight: 500;
-    border: 0.5px solid var(--border);
-    background: var(--surface);
-    color: var(--text-muted);
-    cursor: pointer;
-    white-space: nowrap;
+    flex: 0 0 auto; padding: 8px 16px; border-radius: 999px; font-size: 15px; font-weight: 600;
+    border: 1px solid var(--line); background: #fff; color: var(--ink); white-space: nowrap;
   }
-  .tab.active { background: var(--surface-alt); color: var(--accent-dark); border-color: var(--accent); }
-  .tab.ins.active { background: var(--coral); color: var(--coral-text); border-color: var(--coral-border); }
-  .dot { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); margin-left: 6px; }
-  .pick-card {
-    background: var(--surface);
-    border: 0.5px solid var(--border);
-    border-radius: 12px;
-    padding: 1.5rem;
-    margin-bottom: 1.25rem;
-  }
-  .pick-head { font-size: 11px; font-weight: 500; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 10px; }
-  .pick-title { font-size: 20px; margin-bottom: 8px; }
-  .pick-desc { font-size: 14px; color: var(--text-muted); margin-bottom: 16px; }
-  .brands {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-    gap: 10px;
-  }
+  .tab:hover { background: var(--panel); }
+  .tab.active { background: var(--scarlet); color: #fff; border-color: var(--scarlet); }
+  .tab.ins { color: var(--muted); }
+  .tab.ins.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--ok); margin-left: 6px; vertical-align: middle; }
+  .tab.active .dot { background: #fff; }
+
+  /* Brand picker */
+  .eyebrow { font-size: 12px; font-weight: 700; color: var(--scarlet); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 4px; }
+  .pick-title { font-size: 22px; margin-bottom: 6px; }
+  .pick-desc { font-size: 15px; color: var(--muted); margin-bottom: 14px; }
+  .brands { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; }
   .tile {
-    background: var(--surface);
-    border: 0.5px solid var(--border);
-    border-left: 3px solid var(--accent);
-    border-radius: 8px;
-    padding: 14px 16px;
-    cursor: pointer;
-    position: relative;
-    transition: all 0.15s;
-  }
-  .tile:hover:not(.taken) { background: var(--bg); }
-  .tile.taken { opacity: 0.5; cursor: not-allowed; background: #f0f0f0; border-left-color: var(--border); }
-  .tile-name { font-size: 15px; font-weight: 500; margin-bottom: 2px; }
-  .tile-tag { font-size: 12px; color: var(--text-muted); }
-  .badge-taken { position: absolute; top: 10px; right: 10px; background: var(--danger); color: white; font-size: 10px; font-weight: 500; padding: 2px 8px; border-radius: 999px; text-transform: uppercase; letter-spacing: 0.06em; }
-  .badge-mine { position: absolute; top: 10px; right: 10px; background: var(--accent-dark); color: white; font-size: 10px; font-weight: 500; padding: 2px 8px; border-radius: 999px; text-transform: uppercase; letter-spacing: 0.06em; }
-  .brief {
-    background: var(--surface);
-    border: 0.5px solid var(--border);
-    border-left: 3px solid var(--accent);
-    border-radius: 12px;
-    padding: 1.25rem 1.5rem;
-    margin-bottom: 1rem;
-  }
-  .brief-lbl { font-size: 10px; font-weight: 500; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 4px; }
-  .brief-name { font-size: 22px; font-weight: 500; margin-bottom: 4px; }
-  .brief-tag { font-size: 14px; color: var(--text-muted); margin-bottom: 10px; }
-  .details {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-    gap: 8px;
-    margin-top: 10px;
-  }
-  .detail { background: var(--bg); border-radius: 8px; padding: 10px 14px; font-size: 12px; }
-  .detail-lbl { font-size: 10px; font-weight: 500; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 2px; }
-  .round {
-    background: var(--surface);
-    border: 0.5px solid var(--border);
-    border-radius: 12px;
-    padding: 1.25rem 1.5rem;
-    margin-bottom: 1rem;
-  }
-  .round-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin-bottom: 8px; }
-  .round-name { font-size: 18px; }
-  .round-tag { font-size: 10px; font-weight: 500; padding: 3px 10px; border-radius: 999px; background: var(--coral); color: var(--coral-text); text-transform: uppercase; letter-spacing: 0.08em; white-space: nowrap; }
-  .round-prompt { font-size: 14px; color: var(--text-muted); margin-bottom: 10px; }
-  .challenges { background: var(--bg); border-radius: 8px; padding: 12px 14px; margin-bottom: 12px; }
-  .ch { font-size: 13px; color: var(--text); padding: 4px 0; }
-  .ch-n { color: var(--text-secondary); font-weight: 500; margin-right: 6px; }
-  .gal { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 8px; margin-bottom: 12px; }
-  .gal-card { background: var(--coral); border-radius: 8px; padding: 12px 14px; font-size: 12px; }
-  .gal-lbl { font-size: 9px; font-weight: 500; color: var(--coral-accent); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 4px; }
-  .gal-text { color: #4A1B0C; }
-  textarea.ans {
+    background: #fff; border: 1px solid var(--line); border-left: 4px solid var(--scarlet); border-radius: 10px;
+    padding: 12px 14px; cursor: pointer; position: relative; text-align: left; color: var(--ink); font-weight: 400;
     width: 100%;
-    min-height: 80px;
-    padding: 10px 12px;
-    font-size: 14px;
-    border: 0.5px solid var(--border);
-    border-radius: 8px;
-    background: var(--surface);
-    color: var(--text);
-    resize: vertical;
-    margin-bottom: 4px;
   }
-  textarea.ans:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 2px rgba(29,158,117,0.2); }
-  .f-lbl { font-size: 13px; font-weight: 500; margin: 12px 0 6px; }
-  .saved { font-size: 11px; color: var(--text-secondary); margin-bottom: 8px; opacity: 0; transition: opacity 0.3s; }
+  .tile:hover:not(:disabled) { background: var(--panel); }
+  .tile.taken, .tile:disabled { opacity: 0.55; cursor: not-allowed; background: #f3f1ec; border-left-color: var(--line); }
+  .tile-name { font-size: 17px; font-weight: 700; margin-bottom: 2px; padding-right: 60px; }
+  .tile-tag { font-size: 14px; color: var(--muted); }
+  .badge { position: absolute; top: 10px; right: 10px; color: #fff; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px; text-transform: uppercase; letter-spacing: 0.05em; }
+  .badge-taken { background: var(--muted); }
+  .badge-mine { background: var(--ok); }
+
+  /* Brief */
+  .brief { border-left: 4px solid var(--scarlet); }
+  .brief-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; flex-wrap: wrap; }
+  .brief-name { font-size: 24px; font-weight: 700; line-height: 1.2; }
+  .brief-tag { font-size: 15px; color: var(--muted); margin-bottom: 8px; }
+  .details { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 8px; margin-top: 8px; }
+  .detail { background: var(--panel); border-radius: 8px; padding: 8px 12px; font-size: 14px; }
+  .detail-lbl { font-size: 12px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 2px; }
+  .detail.key { outline: 2px solid var(--scarlet); outline-offset: -2px; }
+
+  /* Round navigation */
+  .rnav { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 16px; }
+  .rnav-btn { text-align: left; padding: 10px 12px; color: var(--ink); border: 1px solid var(--line); background: #fff; }
+  .rnav-btn small { display: block; font-weight: 400; color: var(--muted); font-size: 13px; }
+  .rnav-btn.active { border: 2px solid var(--scarlet); background: #fff; }
+  .rnav-btn.active .rn-n { color: var(--scarlet); }
+
+  /* Round card */
+  .round-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap; margin-bottom: 12px; }
+  .round-name { font-size: 26px; line-height: 1.2; }
+  .rt-box { text-align: right; min-width: 170px; }
+  .rt-lbl { font-size: 12px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+  .rtimer { font-size: 44px; font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1.05; color: var(--ink); }
+  .rtimer.warn, .timer.warn { color: var(--warn); }
+  .rt-btns { display: flex; gap: 6px; justify-content: flex-end; margin-top: 6px; }
+  .rt-note { font-size: 13px; color: var(--muted); margin-top: 4px; max-width: 220px; margin-left: auto; }
+  .rt-note.hot { color: var(--warn); font-weight: 700; }
+  .sec-lbl { font-size: 13px; font-weight: 700; color: var(--scarlet); text-transform: uppercase; letter-spacing: 0.06em; margin: 16px 0 6px; }
+  .now { font-size: 17px; }
+  .now p { margin-bottom: 6px; }
+  .produce { font-size: 16px; }
+  .steps { margin: 0 0 4px; padding-left: 22px; font-size: 15px; }
+  .steps li { padding: 2px 0; }
+
+  .gal { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 8px; margin-bottom: 8px; }
+  .gal-card { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; font-size: 14px; }
+  .gal-lbl { font-size: 12px; font-weight: 700; color: var(--scarlet); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 2px; }
+  .crisis { border: 1px solid var(--line); border-left: 4px solid var(--scarlet); border-radius: 10px; padding: 12px 14px; font-size: 16px; background: #fff; }
+
+  /* Channel table */
+  .tbl-wrap { overflow-x: auto; margin-bottom: 8px; }
+  table.chan { width: 100%; border-collapse: collapse; font-size: 14px; min-width: 560px; }
+  table.chan th, table.chan td { border-bottom: 1px solid var(--line); padding: 6px 8px; text-align: left; vertical-align: top; }
+  table.chan th { font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); background: var(--panel); }
+  table.chan td.nm { font-weight: 700; white-space: nowrap; }
+
+  /* Answer fields */
+  .field { margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--line); }
+  .f-lbl { font-size: 17px; font-weight: 700; margin-bottom: 6px; display: block; }
+  .f-hint { font-size: 14px; padding: 6px 12px; margin-bottom: 6px; }
+  textarea.ans {
+    width: 100%; min-height: 90px; padding: 10px 12px; font-size: 16px; font-family: inherit; color: var(--ink);
+    border: 1px solid var(--line); border-radius: 8px; background: #fff; resize: vertical; margin-bottom: 2px;
+  }
+  textarea.ans:focus, input.amt:focus { outline: none; border-color: var(--info); box-shadow: 0 0 0 2px rgba(31,95,153,0.2); }
+  .saved { font-size: 13px; color: var(--ok); min-height: 18px; opacity: 0; transition: opacity 0.3s; }
   .saved.show { opacity: 1; }
-  .controls { display: flex; gap: 8px; margin-bottom: 1.25rem; flex-wrap: wrap; }
-  .ins-panel { background: var(--coral); border: 0.5px solid var(--coral-border); border-radius: 12px; padding: 1.25rem 1.5rem; }
-  .ins-head { font-size: 11px; font-weight: 500; color: var(--coral-accent); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 10px; }
-  .prev { background: var(--surface); border-radius: 8px; padding: 12px 14px; margin-bottom: 8px; }
-  .prev-t { font-size: 13px; font-weight: 500; color: var(--coral-text); margin-bottom: 6px; }
-  .prev-c { font-size: 13px; white-space: pre-wrap; margin-bottom: 6px; }
-  .prev-e { font-size: 12px; color: #999; font-style: italic; }
+
+  /* Budget allocator */
+  .alloc { border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; background: #fff; }
+  .arow { display: grid; grid-template-columns: 1fr 150px; gap: 10px; align-items: center; padding: 5px 0; border-bottom: 1px solid var(--panel); }
+  .arow:last-of-type { border-bottom: none; }
+  .aname { font-weight: 600; font-size: 15px; }
+  .aname small { display: block; font-weight: 400; color: var(--muted); font-size: 13px; }
+  .ain { display: flex; align-items: center; gap: 4px; }
+  .ain span { font-weight: 700; color: var(--muted); }
+  input.amt { width: 100%; font-family: inherit; font-size: 17px; padding: 6px 8px; border: 1px solid var(--line); border-radius: 8px; text-align: right; font-variant-numeric: tabular-nums; color: var(--ink); }
+  input.amt:disabled { background: var(--panel); color: var(--muted); }
+  .asum { display: flex; flex-wrap: wrap; gap: 6px 24px; margin-top: 10px; padding-top: 10px; border-top: 2px solid var(--line); font-size: 16px; }
+  .asum strong { font-size: 22px; font-variant-numeric: tabular-nums; }
+  .amsg { margin-top: 8px; font-weight: 600; font-size: 15px; padding: 6px 10px; border-radius: 6px; background: var(--panel); border-left: 4px solid var(--info); }
+  .amsg.ok { border-left-color: var(--ok); color: var(--ok); }
+  .amsg.warn { border-left-color: var(--warn); color: var(--warn); }
+
+  /* Plot twist */
+  .twist { margin-top: 18px; border: 2px solid var(--scarlet); border-radius: 10px; overflow: hidden; }
+  .twist-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; padding: 10px 14px; background: var(--panel); }
+  .twist-title { font-size: 20px; font-weight: 700; color: var(--scarlet); }
+  .twist-sub { font-size: 14px; color: var(--muted); }
+  .twist-body { padding: 12px 14px; background: #fff; }
+  .twist-announce { font-size: 16px; font-weight: 600; margin-bottom: 10px; }
+
+  /* Checklist */
+  .chk { margin-top: 18px; border-radius: 8px; padding: 10px 14px; background: var(--panel); border-left: 4px solid var(--warn); font-size: 15px; }
+  .chk.done { border-left-color: var(--ok); }
+  .chk ul { margin: 4px 0 0; padding-left: 20px; }
+  .chk .chk-h { font-weight: 700; }
+  .chk.done .chk-h { color: var(--ok); }
+  .chk .pending { color: var(--info); }
+
+  .controls { display: flex; gap: 8px; margin: 8px 0 16px; flex-wrap: wrap; justify-content: flex-end; }
+
+  /* Instructor */
+  .ins-panel { border-left: 4px solid var(--ink); }
+  .ins-head { font-size: 13px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 10px; }
   .rsel { display: flex; gap: 6px; margin-bottom: 12px; flex-wrap: wrap; }
-  .rbtn { padding: 6px 12px; font-size: 12px; }
-  .rbtn.active { background: var(--coral-text); color: var(--coral); border-color: var(--coral-text); }
+  .rbtn.active { background: var(--scarlet); color: #fff; }
+  .prev { background: var(--panel); border-radius: 8px; padding: 10px 14px; margin-bottom: 8px; }
+  .prev-t { font-size: 15px; font-weight: 700; margin-bottom: 6px; }
+  .prev-c { font-size: 14px; white-space: pre-wrap; margin-bottom: 6px; }
+  .prev-c strong { font-weight: 700; }
+  .prev-e { font-size: 13px; color: var(--muted); font-style: italic; }
+
+  @media (max-width: 640px) {
+    .hero { grid-template-columns: 1fr; }
+    .timer-box { text-align: left; }
+    .hero-btns { justify-content: flex-start; }
+    .title { font-size: 24px; }
+    .round-name { font-size: 22px; }
+    .rt-box { text-align: left; min-width: 0; width: 100%; }
+    .rt-btns { justify-content: flex-start; }
+    .rt-note { margin-left: 0; max-width: none; }
+    .rnav { grid-template-columns: 1fr; }
+    .arow { grid-template-columns: 1fr 120px; }
+    .card { padding: 14px 14px; }
+  }
 </style>
 </head>
 <body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <span class="tb-course">MRKT 441 · Digital Marketing</span>
+    <span class="tb-act">Digital Strategy Workshop</span>
+  </div>
+</header>
 <div class="container">
-  <div class="hero">
+  <div class="card hero">
     <div>
-      <h1 class="title">🎮 Digital Strategy Workshop</h1>
-      <div class="subtitle">MRKT 441 · 60 min · claim brand → 3 rounds · Prof. Anwesha De</div>
+      <h1 class="title">Digital Strategy Workshop</h1>
+      <div class="subtitle">60-minute class · Prof. Anwesha De · your group runs one made-up startup through three short rounds between lecture blocks</div>
+      <ol class="flow">
+        <li>Claim a brand</li>
+        <li>Round 1 · Spot the Funnel · 8 min</li>
+        <li>Round 2 · Budget Wars · 12 min</li>
+        <li>Round 3 · Crisis Mode · 6 min</li>
+      </ol>
     </div>
     <div class="timer-box">
-      <div class="timer-label">Elapsed</div>
+      <div class="timer-label">Class time elapsed</div>
       <div id="timer" class="timer">00:00</div>
+      <div class="hero-btns">
+        <button id="btn-timer" class="btn-sm">Start</button>
+        <button id="btn-reset" class="btn-sm">Reset</button>
+      </div>
     </div>
   </div>
+
+  <div class="tip">
+    <div class="box-h">How this works</div>
+    One laptop per group. Click your group number below, claim a brand, then open each round only when your instructor says so.
+    Answers save automatically in this browser on this laptop. Keep using the same laptop and browser window, and do not use a private or incognito window, or your answers will be lost.
+  </div>
+
+  <div class="tabs-lbl">Choose your group</div>
   <div id="tabs" class="tabs"></div>
   <div id="content"></div>
   <div class="controls">
-    <button id="btn-timer">▶ Start timer</button>
-    <button id="btn-reset">Reset timer</button>
-    <button id="btn-clear" style="margin-left: auto;">🗑️ Clear my group</button>
+    <button id="btn-clear" class="btn-sm">Clear my group's answers</button>
   </div>
 </div>
 
 <script>
 const brands = [
-  { id: "barkbox", name: "BarkBox Deluxe", tag: "Premium monthly dog treat & toy subscription",
+  { id: "barkbox", name: "TailFeast Box", tag: "Premium monthly dog treat & toy subscription",
     details: [
       { l: "Founded", v: "2022, Denver CO · 3 co-founders" },
       { l: "Price point", v: "$45/month (3x category average)" },
@@ -235,7 +313,7 @@ const brands = [
       { l: "Key challenge", v: "Customers worry refurbished = fake; compete with StockX and GOAT on authenticity." },
       { l: "Unique angle", v: "Every pair restored, certified authentic, photographed from 12 angles, 30-day return." }
     ],
-    crisis: "StockX just published a report alleging 12% of your 'authenticated' sneakers are actually fake — including a pair sold to a celebrity who tweeted about it. Your refund queue has 600 claims filed overnight. Your authentication partner is blaming your photos." },
+    crisis: "A sneaker-authentication YouTuber just published a video alleging 12% of your 'authenticated' sneakers are actually fake — including a pair sold to a celebrity who tweeted about it. Your refund queue has 600 claims filed overnight. Your authentication partner is blaming your photos." },
   { id: "chilimail", name: "ChiliMail", tag: "Monthly hot sauce subscription from small-batch makers",
     details: [
       { l: "Founded", v: "2020, Austin TX · founder was a chef sourcing from farmers markets" },
@@ -256,20 +334,41 @@ const brands = [
     crisis: "A UNL student passed out during finals after eating 4 StudyBrew pouches in 6 hours. She's fine, but her parents are threatening a lawsuit. Local TV is running 'Is StudyBrew safe for students?' tonight. Your campus retailers are pulling you off shelves until they hear from you." }
 ];
 
-const groups = [{id:"g1",label:"G1"},{id:"g2",label:"G2"},{id:"g3",label:"G3"},{id:"g4",label:"G4"},{id:"g5",label:"G5"},{id:"g6",label:"G6"}];
+const groups = [{id:"g1",label:"Group 1"},{id:"g2",label:"Group 2"},{id:"g3",label:"Group 3"},{id:"g4",label:"Group 4"},{id:"g5",label:"Group 5"},{id:"g6",label:"Group 6"}];
+
+// Made-up brand used only in examples. Not one of the six game brands.
+const EX_BRAND = "FixFast (made-up example brand): a phone-screen repair van that comes to your home or office in Omaha.";
+
+// Budget Wars channels (ratings from the slide 13 channel comparison table)
+const CH = [
+  { id: "email", name: "Email", what: "Messages to people who already gave you their address (subscribers, past customers).", cost: "Low", conc: "Medium-high", eff: "Medium-high" },
+  { id: "seo", name: "SEO (search engine optimization)", what: "Website and content work so you show up in free, unpaid Google results. Slow to build.", cost: "Varies", conc: "Medium-high", eff: "Medium-high" },
+  { id: "search", name: "Paid Search", what: "Ads on Google or Bing that appear when someone searches a keyword. You pay per click. Catches people already looking.", cost: "Medium-high", conc: "High", eff: "High" },
+  { id: "socialads", name: "Social Media Ads", what: "Paid, targeted ads on Meta (Facebook, Instagram), TikTok, Snapchat. Reaches people who are not searching yet.", cost: "Medium-high", conc: "High", eff: "High" },
+  { id: "socialpost", name: "Social Media Posting", what: "Free (organic) posts on your brand's own accounts. The cost is mostly time and content.", cost: "Varies", conc: "Medium", eff: "Low-medium" },
+  { id: "display", name: "Display Advertising", what: "Banner and image ads on websites and apps, including retargeting ads that follow past visitors.", cost: "Low", conc: "Medium-high", eff: "Low" }
+];
+const BUDGET = 10000, TWIST_BUDGET = 7000;
 
 const rounds = [
   {
-    id: "r1", name: "Round 1 · Spot the Funnel", tag: "8 min · demand gen vs. harvest",
-    prompt: "Each ad below uses either demand generation or demand harvesting. Pick ONE that matches where your brand actually needs to focus — based on your Key Challenge. Rewrite it for your brand.",
+    id: "r1", name: "Round 1 · Spot the Funnel", short: "Spot the Funnel", mins: 8,
+    now: "Decide whether your brand most needs demand generation or demand harvesting right now. Then pick one ad below that uses that same strategy and rewrite it for your brand.",
+    produce: "3 short answers typed in the boxes below: (1) GEN or HARVEST and why, (2) the ad you picked and its strategy, (3) your rewrite with Channel, Hook, Audience, CTA.",
+    terms: [
+      { t: "Demand generation (GEN)", d: "Creating interest among people who do not know you yet or are not looking. The goal is awareness. Top of the funnel (Attention, Interest)." },
+      { t: "Demand harvesting (HARVEST)", d: "Capturing people who already want something like your product and are close to buying. The goal is conversion. Bottom of the funnel (Desire, Action)." },
+      { t: "Funnel stages", d: "Attention = they notice you exist. Interest = they want to learn more. Desire = they want it and compare options. Action = they buy, book, or sign up." },
+      { t: "Hook and CTA", d: "Hook = the headline or first line that grabs attention. CTA (call to action) = the one thing you ask them to do next, such as \"Book now\" or \"Use code X\"." }
+    ],
     challenges: [
-      "Look at your Key Challenge. Does your brand need demand GENERATION or HARVESTING more urgently?",
-      "Read the 6 ads below. Pick ONE whose strategy matches.",
-      "Classify it: Gen or Harvest. Explain why in one sentence.",
-      "Rewrite it for your brand. Specify: channel, hook/headline, target audience, call to action."
+      "Reread the Key Challenge in your brand brief (outlined in red above). Is the problem that people do not know you (GEN), or that interested people are not buying (HARVEST)?",
+      "Read the 6 ads below. Each one uses either GEN or HARVEST. Pick ONE whose strategy matches what your brand needs.",
+      "Classify your pick as GEN or HARVEST and explain why in one sentence.",
+      "Rewrite that ad for your brand, keeping the same strategy. Label four parts: Channel, Hook, Audience, CTA."
     ],
     gallery: [
-      { l: "Ad 1", t: "Super Bowl TV ad: 60 seconds of cinematic footage of a new electric SUV from a brand no one's heard of. No specs, no price. Ends with a logo reveal and 'Coming 2026.'" },
+      { l: "Ad 1", t: "Super Bowl TV ad: 60 seconds of cinematic footage of a new electric SUV from a brand no one's heard of. No specs, no price. Ends with a logo reveal and 'Coming soon.'" },
       { l: "Ad 2", t: "Google search ad: 'Best running shoes under $100 — free returns, ships today. ⭐⭐⭐⭐⭐ 8,200 reviews. Shop now →' Appears for the query 'best running shoes under 100.'" },
       { l: "Ad 3", t: "Instagram Reel (paid partnership): Skincare influencer with 480k followers: 'I've been using this serum for 2 weeks and my skin is different. Link in bio, code KAT15.'" },
       { l: "Ad 4", t: "Retargeting banner on a travel news site: shows a hotel you browsed last week. 'Still thinking about Las Palmas Resort? Your room is still available — 15% off if you book by Friday.'" },
@@ -277,44 +376,82 @@ const rounds = [
       { l: "Ad 6", t: "Abandoned cart email sent 24 hours after site exit: 'Hey Jamie, you left these Air Max 90s behind. We saved your size. Here's 10% off — code COMEBACK10. Expires in 48 hours.'" }
     ],
     fields: [
-      { k: "need", l: "Does your brand need GEN or HARVEST more right now? Why?" },
-      { k: "picked", l: "Which ad did you pick? What strategy is it using?" },
-      { k: "rewrite", l: "Rewrite the ad for your brand. Include channel, hook/headline, audience, CTA." }
+      { k: "need", l: "1. Does your brand need GEN or HARVEST more right now? Why?",
+        hint: "Format: start with GEN or HARVEST, then 1 to 2 sentences that point to your Key Challenge.",
+        ph: "GEN (or HARVEST), because ...",
+        ex: "GEN. Most people do not know a repair van can come to them, so nobody is searching for us yet. We need awareness first." },
+      { k: "picked", l: "2. Which ad did you pick, and what strategy is it using?",
+        hint: "Format: Ad number (1 to 6), GEN or HARVEST, one sentence why.",
+        ph: "Ad #, GEN or HARVEST, because ...",
+        ex: "Ad 1, GEN. It introduces a brand nobody knows and asks for nothing except remembering the name." },
+      { k: "rewrite", l: "3. Rewrite that ad for your brand",
+        hint: "Format: four labeled lines. Channel, Hook, Audience, CTA. Keep the same strategy as the ad you picked.",
+        ph: "Channel:\nHook:\nAudience:\nCTA:",
+        ex: "Channel: YouTube pre-roll video, 15 seconds\nHook: \"Cracked screen at 9. Fixed in your parking lot by 10.\"\nAudience: smartphone owners 18 to 34 in Omaha who have never used a repair service\nCTA: \"Remember the name. FixFast.\"" }
     ]
   },
   {
-    id: "r2", name: "Round 2 · Budget Wars", tag: "12 min · $10,000 allocation",
-    prompt: "You have a $10,000 monthly digital budget. Allocate across 6 channels based on cost, concentration, and effectiveness. Defend every dollar.",
+    id: "r2", name: "Round 2 · Budget Wars", short: "Budget Wars", mins: 12,
+    now: "Split a $10,000 monthly digital marketing budget across six channels for your brand, justify each amount, and pitch your plan. About halfway through, your instructor announces a plot twist and you reallocate a smaller budget.",
+    produce: "(1) A dollar amount for each of the 6 channels that adds up to exactly $10,000, (2) one line per funded channel explaining why, (3) a 30-second pitch, and later (4) the plot-twist reallocation of $7,000.",
+    terms: [
+      { t: "Cost", d: "How much money the channel takes to get results." },
+      { t: "Concentration", d: "How precisely the channel reaches the specific people you want." },
+      { t: "Effectiveness", d: "How well the channel turns those people into customers." },
+      { t: "The six channels", d: "Defined in the channel table below, with their ratings from slide 13." }
+    ],
     challenges: [
-      "Review the channel reference below (from slide 13).",
-      "Allocate $10,000 across all 6 channels. Total MUST equal $10,000.",
-      "Write ONE sentence per channel justifying the amount.",
+      "Look at the channel table below (same as slide 13). Think about who your customer is and whether you need GEN or HARVEST (your Round 1 answer).",
+      "Type a dollar amount for each of the 6 channels in the budget box. The total must be exactly $10,000. Use 0 for a channel you skip.",
+      "Write one line per funded channel justifying the amount.",
       "Write your 30-second pitch: the strategic story behind your allocation.",
-      "🎲 Plot twist (when prof announces): Meta ad costs up 30% AND email is paused. Reallocate with $7,000 and no email."
-    ],
-    gallery: [
-      { l: "Channel reference (slide 13)", t: "Email: low cost, medium-high concentration/effectiveness. SEO: varies cost, medium-high concentration/effectiveness. Paid Search: medium-high cost, high concentration/effectiveness. Social Ads: medium-high cost, high concentration/effectiveness. Social Posting: varies, medium concentration, low-medium effectiveness. Display: low cost, medium-high concentration, low effectiveness." }
+      "Plot twist: when your instructor announces it (around 6 minutes left), click \"Open plot twist\" at the bottom and reallocate $7,000 with no email."
     ],
     fields: [
-      { k: "budget", l: "Initial $10,000 allocation (must total $10k) + one-line justification per channel" },
-      { k: "pitch", l: "Your 30-second pitch defending the allocation" },
-      { k: "twist", l: "🎲 Plot twist: $7k left, no email. Reallocate and explain what you cut." }
-    ]
+      { k: "budget", l: "2. Justify your $10,000 split, one line per channel you funded",
+        hint: "Format: Channel $amount: reason tied to your customer. One line each.",
+        ph: "Paid Search $____: ...\nSocial Media Ads $____: ...",
+        ex: "Paid Search $3,500: people with a cracked screen search \"phone repair near me\" and are ready to book today.\nSocial Media Ads $2,500: Instagram ads to Omaha office workers so they know a van can come to them.\nEmail $500: cheap reminders to past customers about our 1-year screen warranty." },
+      { k: "pitch", l: "3. Your 30-second pitch defending the allocation",
+        hint: "Format: 2 to 3 sentences. Who you target, which channels lead, and why.",
+        ph: "We put most of our money into ... because our customer ...",
+        ex: "Our customers only think about us the moment their screen cracks, so most of our money sits where they search, in Paid Search and SEO. Social ads keep FixFast top of mind in Omaha offices so we are the name they type." }
+    ],
+    twistField: { k: "twist", l: "5. What did you cut, and why?",
+      hint: "Format: name each channel you cut, by how much, and why. Then say what you protected and why.",
+      ph: "We cut ... from $____ to $____ because ...\nWe protected ... because ...",
+      ex: "We cut Social Media Ads from $2,500 to $1,000 because Meta now costs 30% more for the same reach. Email went to $0. We protected Paid Search at $3,500 because those people are ready to book." }
   },
   {
-    id: "r3", name: "Round 3 · Crisis Mode", tag: "6 min · privacy / legal / ethical",
-    prompt: "Your brand has a crisis (shown below — tailored to your brief). Draft a 3-step response plan.",
-    challenges: [
-      "Read YOUR crisis in the gallery.",
-      "Step 1 — Immediate action (first 24 hours).",
-      "Step 2 — Public communication (channel, tone, message).",
-      "Step 3 — Long-term fix (policy, process, or product)."
+    id: "r3", name: "Round 3 · Crisis Mode", short: "Crisis Mode", mins: 6,
+    now: "Your brand is in a crisis (privacy, legal, or ethical). It is shown below and written for your brand. Draft a 3-step response plan.",
+    produce: "3 short answers typed in the boxes below, one for each step of the crisis plan (Step 1 Contain, Step 2 Communicate, Step 3 Fix).",
+    terms: [
+      { t: "Step 1 · Contain (first 24 hours)", d: "Stop the harm, get the facts, bring in legal, contact the people affected, and post a short holding statement." },
+      { t: "Step 2 · Communicate", d: "Say who you are talking to, on which channel, in what tone, and the actual message. \"We'll post on social\" is too vague." },
+      { t: "Step 3 · Fix (long term)", d: "A real change to policy, process, or product so this cannot happen again. \"We'll do better\" is not a fix." },
+      { t: "Holding statement", d: "A short first public message that says you know about the problem, you are acting, and when you will update people." }
     ],
-    gallery: [],
+    challenges: [
+      "Read YOUR crisis in the red-bordered box below.",
+      "Step 1. Immediate action (first 24 hours).",
+      "Step 2. Public communication (audience, channel, tone, message).",
+      "Step 3. Long-term fix (policy, process, or product)."
+    ],
+    exCrisis: "Example crisis for FixFast: a repair van was broken into overnight and 30 customer phones waiting for repair were stolen.",
     fields: [
-      { k: "s1", l: "Step 1 — Immediate action (first 24 hours)" },
-      { k: "s2", l: "Step 2 — Public communication (channel, tone, message)" },
-      { k: "s3", l: "Step 3 — Long-term fix (policy, process, or product)" }
+      { k: "s1", l: "Step 1. Immediate action (first 24 hours)",
+        hint: "Format: 2 to 4 concrete actions, starting with stopping the harm.",
+        ph: "First we ... Then we ...",
+        ex: "Pause all van pickups, file a police report, personally call all 30 customers, offer loaner phones and full replacement, and post a holding statement." },
+      { k: "s2", l: "Step 2. Public communication (audience, channel, tone, message)",
+        hint: "Format: four labeled lines. Audience, Channel, Tone, Message.",
+        ph: "Audience:\nChannel:\nTone:\nMessage:",
+        ex: "Audience: the 30 affected customers first, then all customers\nChannel: personal phone calls, then email and an Instagram post\nTone: direct and apologetic, no excuses\nMessage: \"Your phone was stolen from our van. That is on us. We are replacing it this week at no cost.\"" },
+      { k: "s3", l: "Step 3. Long-term fix (policy, process, or product)",
+        hint: "Format: one specific change, and who owns it.",
+        ph: "We will change ... so that ... Owner: ...",
+        ex: "Every van gets a locked safe and GPS tracking by next month, and phones never stay in a parked van overnight. Our operations lead checks this monthly." }
     ]
   }
 ];
@@ -323,7 +460,9 @@ const P = "dss60_";
 let active = "g1", insR = "r1";
 let st = { start: null, elapsed: 0, running: false };
 
+function $(id) { return document.getElementById(id); }
 function esc(s) { const d = document.createElement("div"); d.textContent = s; return d.innerHTML; }
+function escA(s) { return esc(s).replace(/"/g, "&quot;"); }
 function save(g, r, k, v) { try { localStorage.setItem(P + g + "_" + r + "_" + k, v); } catch (e) {} }
 function load(g, r, k) { try { return localStorage.getItem(P + g + "_" + r + "_" + k) || ""; } catch (e) { return ""; } }
 function saveB(g, b) { try { localStorage.setItem(P + "b_" + g, b); } catch (e) {} }
@@ -331,104 +470,389 @@ function loadB(g) { try { return localStorage.getItem(P + "b_" + g) || ""; } cat
 function relB(g) { try { localStorage.removeItem(P + "b_" + g); } catch (e) {} }
 function claimed() { const c = {}; groups.forEach(g => { const b = loadB(g.id); if (b) c[b] = g.id; }); return c; }
 function clearGroup(g) { try { Object.keys(localStorage).filter(k => k.startsWith(P + g + "_")).forEach(k => localStorage.removeItem(k)); relB(g); } catch (e) {} }
+function getNav(g) { try { return localStorage.getItem(P + g + "_nav") || "r1"; } catch (e) { return "r1"; } }
+function setNav(g, r) { try { localStorage.setItem(P + g + "_nav", r); } catch (e) {} }
+function glabel(g) { const x = groups.find(y => y.id === g); return x ? x.label : g.toUpperCase(); }
 
+// ---------- Budget helpers ----------
+function num(v) { const s = String(v == null ? "" : v).replace(/[$,\s]/g, ""); if (s === "") return 0; const n = Number(s); return isFinite(n) ? n : NaN; }
+function money(n) { return "$" + (Math.round(n * 100) / 100).toLocaleString("en-US"); }
+function allocTotal(g, pre) {
+  let t = 0, bad = false, funded = 0, any = false;
+  CH.forEach(c => {
+    if (pre === "twalloc" && c.id === "email") return;
+    const raw = load(g, "r2", pre + "_" + c.id);
+    if (raw.trim() !== "") any = true;
+    const n = num(raw);
+    if (isNaN(n) || n < 0) bad = true; else { t += n; if (n > 0) funded++; }
+  });
+  return { t: t, bad: bad, funded: funded, any: any };
+}
+function budgetMsg(a, target) {
+  if (a.bad) return { cls: "warn", txt: "Some boxes have something that is not a number, or a negative number. Use whole dollar amounts of 0 or more, numbers only." };
+  if (!a.any) return { cls: "", txt: "Type an amount in each box. Use 0 for a channel you skip. The total must be exactly " + money(target) + "." };
+  const diff = target - a.t;
+  if (Math.abs(diff) < 0.005) return { cls: "ok", txt: "Total is exactly " + money(target) + ". Now justify each funded channel below." };
+  if (diff > 0) return { cls: "warn", txt: "Not done yet. You still have " + money(diff) + " to place. The total must be exactly " + money(target) + "." };
+  return { cls: "warn", txt: "Over budget by " + money(-diff) + ". Take " + money(-diff) + " out of one or more channels." };
+}
+function budgetBox(g, pre, target) {
+  let h = '<div class="alloc">';
+  CH.forEach(c => {
+    const locked = pre === "twalloc" && c.id === "email";
+    const v = locked ? "0" : load(g, "r2", pre + "_" + c.id);
+    const iid = "amt-" + pre + "-" + c.id;
+    h += '<div class="arow"><label class="aname" for="' + iid + '">' + esc(c.name) + (locked ? '<small>Paused by the plot twist. Must be $0.</small>' : '') + '</label>' +
+      '<div class="ain"><span>$</span><input type="text" inputmode="numeric" autocomplete="off" class="amt" id="' + iid + '" data-pre="' + pre + '" data-ch="' + c.id + '" value="' + escA(v) + '" placeholder="0"' + (locked ? ' disabled' : '') + '></div></div>';
+  });
+  h += '<div class="asum"><div>Allocated <strong id="tot-' + pre + '">$0</strong> of ' + money(target) + '</div><div>Remaining <strong id="rem-' + pre + '">' + money(target) + '</strong></div></div>';
+  h += '<div class="amsg" id="msg-' + pre + '"></div></div>';
+  return h;
+}
+function updateBudget(g, pre) {
+  const target = pre === "twalloc" ? TWIST_BUDGET : BUDGET;
+  const a = allocTotal(g, pre);
+  const tot = $("tot-" + pre), rem = $("rem-" + pre), msg = $("msg-" + pre);
+  if (!tot || !rem || !msg) return;
+  tot.textContent = a.bad ? "?" : money(a.t);
+  rem.textContent = a.bad ? "?" : (a.t > target ? "-" + money(a.t - target) : money(target - a.t));
+  const m = budgetMsg(a, target);
+  msg.className = "amsg" + (m.cls ? " " + m.cls : "");
+  msg.textContent = m.txt;
+}
+
+// ---------- Checklist (what is still missing) ----------
+function twistHasData(g) { return load(g, "r2", "twist").trim() !== "" || allocTotal(g, "twalloc").any; }
+function twistStarted(g) { return load(g, "r2", "twistopen") === "1" || twistHasData(g); }
+function twistOpen(g) { const o = load(g, "r2", "twistopen"); if (o === "1") return true; if (o === "0") return false; return twistHasData(g); }
+function missing(g, rid) {
+  const L = [], pend = [];
+  const v = k => load(g, rid, k).trim();
+  const GH = /\b(gen|generation|generating|harvest|harvesting)\b/i;
+  if (rid === "r1") {
+    const n = v("need"), p = v("picked"), w = v("rewrite");
+    if (!n) L.push("Answer 1 is empty. Write GEN or HARVEST and why.");
+    else if (!GH.test(n)) L.push("Answer 1 should say GEN or HARVEST.");
+    if (!p) L.push("Answer 2 is empty. Name the ad number and its strategy.");
+    else {
+      if (!/\b[1-6]\b/.test(p)) L.push("Answer 2 should name the ad number (1 to 6).");
+      if (!GH.test(p)) L.push("Answer 2 should classify the ad as GEN or HARVEST.");
+    }
+    if (!w) L.push("Answer 3 (your rewrite) is empty.");
+    else {
+      [["Channel", /channel/i], ["Hook", /hook|headline/i], ["Audience", /audience|target/i], ["CTA", /\bcta\b|call to action/i]].forEach(x => {
+        if (!x[1].test(w)) L.push("Answer 3 is missing the " + x[0] + " line (add \"" + x[0] + ":\").");
+      });
+    }
+  } else if (rid === "r2") {
+    const a = allocTotal(g, "alloc");
+    if (a.bad) L.push("Budget: fix the boxes that are not numbers.");
+    else if (Math.abs(a.t - BUDGET) >= 0.005) L.push(a.t < BUDGET ? "Budget: " + money(BUDGET - a.t) + " still unallocated (total must be exactly $10,000)." : "Budget: " + money(a.t - BUDGET) + " over $10,000.");
+    const j = v("budget");
+    const lines = j ? j.split(/\n+/).filter(x => x.trim()).length : 0;
+    if (!j) L.push("Answer 2 (justification) is empty. Write one line per funded channel.");
+    else if (a.funded > 0 && lines < a.funded) L.push("Answer 2: you funded " + a.funded + " channels but wrote " + lines + " line" + (lines === 1 ? "" : "s") + ". Write one line per funded channel.");
+    if (!v("pitch")) L.push("Answer 3 (30-second pitch) is empty.");
+    if (!twistStarted(g)) pend.push("Plot twist: not started. Wait for your instructor's announcement, then click \"Open plot twist\".");
+    else {
+      const t = allocTotal(g, "twalloc");
+      if (t.bad) L.push("Plot twist budget: fix the boxes that are not numbers.");
+      else if (Math.abs(t.t - TWIST_BUDGET) >= 0.005) L.push(t.t < TWIST_BUDGET ? "Plot twist budget: " + money(TWIST_BUDGET - t.t) + " still unallocated (total must be exactly $7,000)." : "Plot twist budget: " + money(t.t - TWIST_BUDGET) + " over $7,000.");
+      const tw = v("twist");
+      if (!tw) L.push("Answer 5 (what you cut and why) is empty.");
+      else if (!/cut|reduc|lower|drop|remov|moved|less/i.test(tw)) L.push("Answer 5 should name what you cut, not only where you added.");
+    }
+  } else if (rid === "r3") {
+    const s1 = v("s1"), s2 = v("s2"), s3 = v("s3");
+    if (!s1) L.push("Step 1 (first 24 hours) is empty.");
+    if (!s2) L.push("Step 2 (public communication) is empty.");
+    else {
+      if (!/audience|customer|subscriber|user|parent|famil|public|student|retailer|traveler|owner|fan|everyone/i.test(s2)) L.push("Step 2: who is the message for? Add an Audience line.");
+      if (!/channel|email|instagram|tiktok|twitter|\bx\b|facebook|reddit|youtube|website|site|press|news|tv|call|letter|discord|app|statement|video|post/i.test(s2)) L.push("Step 2: name the channel (add a Channel line).");
+      if (!/tone|apolog|calm|honest|transparent|empath|sincere|direct|serious|humble|warm|accountab|caring|sorry|regret|respect|urgent|clear/i.test(s2)) L.push("Step 2: describe the tone (add a Tone line).");
+    }
+    if (!s3) L.push("Step 3 (long-term fix) is empty.");
+  }
+  return { miss: L, pend: pend };
+}
+function updateCheck(g, rid) {
+  const el = $("chk-" + rid); if (!el) return;
+  const m = missing(g, rid);
+  let h;
+  if (m.miss.length === 0) {
+    h = '<div class="chk-h">Everything this round asks for is filled in' + (m.pend.length ? ' so far.' : '. Nice work.') + '</div>';
+    el.className = "chk done";
+  } else {
+    h = '<div class="chk-h">Still missing (' + m.miss.length + ')</div><ul>' + m.miss.map(x => '<li>' + esc(x) + '</li>').join("") + '</ul>';
+    el.className = "chk";
+  }
+  if (m.pend.length) h += '<ul>' + m.pend.map(x => '<li class="pending">' + esc(x) + '</li>').join("") + '</ul>';
+  el.innerHTML = h;
+}
+
+// ---------- Round countdown timers (saved so a reload keeps them) ----------
+function tKey(rid) { return P + "t_" + rid; }
+function tGet(r) {
+  let o = null;
+  try { o = JSON.parse(localStorage.getItem(tKey(r.id)) || "null"); } catch (e) { o = null; }
+  if (!o || typeof o.left !== "number") o = { left: r.mins * 60, endAt: null };
+  return o;
+}
+function tSet(rid, o) { try { localStorage.setItem(tKey(rid), JSON.stringify(o)); } catch (e) {} }
+function tLeft(o) { return o.endAt ? Math.max(0, (o.endAt - Date.now()) / 1000) : Math.max(0, o.left); }
+function fmt(s) { s = Math.max(0, s); return Math.floor(s / 60).toString().padStart(2, "0") + ":" + Math.floor(s % 60).toString().padStart(2, "0"); }
+function paintRoundTimer(r) {
+  const el = $("rt-" + r.id); if (!el) return;
+  const o = tGet(r);
+  let left = tLeft(o);
+  if (o.endAt && left <= 0) { o.endAt = null; o.left = 0; tSet(r.id, o); }
+  el.textContent = fmt(Math.ceil(left));
+  el.classList.toggle("warn", left <= 60);
+  const lbl = $("rt-lbl-" + r.id);
+  if (lbl) lbl.textContent = left <= 0 ? "Time is up" : (o.endAt ? "Time left in this round" : "Round timer (paused)");
+  const b = $("rt-start-" + r.id);
+  if (b) b.textContent = o.endAt ? "Pause" : (left < r.mins * 60 && left > 0 ? "Resume" : "Start");
+  const note = $("rt-note-" + r.id);
+  if (note && r.id === "r2") {
+    const hot = left <= 360 && left > 0 && left < r.mins * 60;
+    note.classList.toggle("hot", hot);
+    note.textContent = hot ? "Plot twist time. When your instructor announces it, click \"Open plot twist\" below." : "Plot twist comes at about 6:00 left.";
+  }
+}
+
+// ---------- Tabs ----------
 function renderTabs() {
-  const c = document.getElementById("tabs"); c.innerHTML = "";
+  const c = $("tabs"); c.innerHTML = "";
   groups.forEach(g => {
     const b = document.createElement("button");
     b.className = "tab" + (active === g.id ? " active" : "");
-    const cb = loadB(g.id); let h = g.label;
-    if (cb) { const br = brands.find(x => x.id === cb); if (br) h += '<span class="dot"></span>'; b.title = br ? br.name : g.label; }
+    const cb = loadB(g.id); let h = esc(g.label);
+    if (cb) { const br = brands.find(x => x.id === cb); if (br) h += '<span class="dot"></span>'; b.title = br ? g.label + " · " + br.name : g.label; }
     b.innerHTML = h;
     b.addEventListener("click", () => { active = g.id; render(); });
     c.appendChild(b);
   });
   const i = document.createElement("button");
   i.className = "tab ins" + (active === "ins" ? " active" : "");
-  i.textContent = "🔴 Instructor";
+  i.textContent = "Instructor";
   i.addEventListener("click", () => { active = "ins"; render(); });
   c.appendChild(i);
 }
 
+// ---------- Brand picker ----------
 function picker(g) {
   const cl = claimed();
-  const d = document.createElement("div"); d.className = "pick-card";
-  d.innerHTML = '<div class="pick-head">' + esc(g.toUpperCase()) + ' · Step 1</div><h2 class="pick-title">Claim your brand</h2><p class="pick-desc">Pick one of the six startups below. Once claimed, it locks for all other groups. If you made a mistake, click "Change brand" on your brief.</p>';
+  const d = document.createElement("div"); d.className = "card";
+  d.innerHTML = '<div class="eyebrow">' + esc(glabel(g)) + ' · Before Round 1</div><h2 class="pick-title">Claim your brand</h2>' +
+    '<p class="pick-desc">Make sure you are on your own group number (tabs above). Then click ONE of the six made-up startups below. Your group plays this brand in all three rounds. Once claimed, other groups on this laptop see it as taken. Clicked the wrong one? Use "Change brand" on your brief.</p>';
   const gr = document.createElement("div"); gr.className = "brands";
   brands.forEach(b => {
-    const t = document.createElement("div");
+    const t = document.createElement("button");
+    t.type = "button";
     const ic = cl[b.id]; const mine = ic === g;
     t.className = "tile" + (ic && !mine ? " taken" : "");
-    let bh = ""; if (mine) bh = '<div class="badge-mine">yours</div>'; else if (ic) bh = '<div class="badge-taken">taken</div>';
+    let bh = ""; if (mine) bh = '<span class="badge badge-mine">yours</span>'; else if (ic) bh = '<span class="badge badge-taken">taken</span>';
     t.innerHTML = bh + '<div class="tile-name">' + esc(b.name) + '</div><div class="tile-tag">' + esc(b.tag) + '</div>';
     if (!ic || mine) {
       t.addEventListener("click", () => {
         if (mine) { if (confirm("Release " + b.name + "?")) { relB(g); render(); } }
-        else { saveB(g, b.id); render(); }
+        else { saveB(g, b.id); setNav(g, "r1"); render(); }
       });
-    }
+    } else { t.disabled = true; }
     gr.appendChild(t);
   });
   d.appendChild(gr); return d;
 }
 
+// ---------- Round card ----------
+function fieldHTML(g, rid, f) {
+  const v = load(g, rid, f.k);
+  const id = "ta-" + rid + "-" + f.k;
+  return '<div class="field"><label class="f-lbl" for="' + id + '">' + esc(f.l) + '</label>' +
+    '<div class="tip f-hint">' + esc(f.hint) + '</div>' +
+    '<div class="example"><div class="box-h">Strong example (FixFast)</div><div class="ex-text">' + esc(f.ex) + '</div></div>' +
+    '<textarea class="ans" id="' + id + '" data-r="' + rid + '" data-k="' + f.k + '" placeholder="' + escA(f.ph) + '">' + esc(v) + '</textarea>' +
+    '<div class="saved" id="sv-' + rid + '-' + f.k + '">Saved</div></div>';
+}
+
+function roundHTML(g, b, r, idx) {
+  let h = '<section class="card">';
+  h += '<div class="round-top"><div><div class="eyebrow">Round ' + (idx + 1) + ' of 3 · ' + r.mins + ' minutes</div><h2 class="round-name">' + esc(r.short) + '</h2></div>';
+  h += '<div class="rt-box"><div class="rt-lbl" id="rt-lbl-' + r.id + '">Round timer</div><div class="rtimer" id="rt-' + r.id + '">' + fmt(r.mins * 60) + '</div>' +
+    '<div class="rt-btns"><button class="btn-pri btn-sm" id="rt-start-' + r.id + '">Start</button><button class="btn-sm" id="rt-reset-' + r.id + '">Reset</button></div>' +
+    (r.id === "r2" ? '<div class="rt-note" id="rt-note-r2"></div>' : '') + '</div></div>';
+
+  h += '<div class="sec-lbl">What you are doing now</div><div class="now"><p>' + esc(r.now) + '</p></div>';
+  h += '<div class="sec-lbl">What you need to produce</div><div class="produce"><p>' + esc(r.produce) + '</p></div>';
+
+  h += '<div class="tip" style="margin-top:12px"><div class="box-h">Key terms</div><dl>';
+  r.terms.forEach(x => { h += '<dt>' + esc(x.t) + '</dt><dd>' + esc(x.d) + '</dd>'; });
+  h += '</dl></div>';
+
+  h += '<div class="sec-lbl">How to do it</div><ol class="steps">';
+  r.challenges.forEach(x => { h += '<li>' + esc(x) + '</li>'; });
+  h += '</ol>';
+
+  if (r.id === "r1") {
+    h += '<div class="sec-lbl">The 6 ads</div><div class="gal">';
+    r.gallery.forEach(x => { h += '<div class="gal-card"><div class="gal-lbl">' + esc(x.l) + '</div><div>' + esc(x.t) + '</div></div>'; });
+    h += '</div>';
+  }
+  if (r.id === "r2") {
+    h += '<div class="sec-lbl">Channel reference (slide 13)</div><div class="tbl-wrap"><table class="chan"><thead><tr><th>Channel</th><th>What it is</th><th>Cost</th><th>Concentration</th><th>Effectiveness</th></tr></thead><tbody>';
+    CH.forEach(c => { h += '<tr><td class="nm">' + esc(c.name) + '</td><td>' + esc(c.what) + '</td><td>' + esc(c.cost) + '</td><td>' + esc(c.conc) + '</td><td>' + esc(c.eff) + '</td></tr>'; });
+    h += '</tbody></table></div>';
+    h += '<div class="field"><div class="f-lbl">1. Your $10,000 allocation</div>' +
+      '<div class="tip f-hint">Format: whole dollars in every box (0 is fine). The running total and remaining budget update as you type.</div>' +
+      '<div class="example"><div class="box-h">Strong example (FixFast)</div><div class="ex-text">Email $500 · SEO $2,000 · Paid Search $3,500 · Social Media Ads $2,500 · Social Media Posting $1,000 · Display $500 = $10,000</div></div>' +
+      budgetBox(g, "alloc", BUDGET) + '</div>';
+  }
+  if (r.id === "r3") {
+    h += '<div class="sec-lbl">Your crisis · ' + esc(b.name) + '</div><div class="crisis">' + esc(b.crisis) + '</div>';
+    h += '<div class="tip" style="margin-top:10px;margin-bottom:0">' + esc(r.exCrisis) + ' The examples below answer that crisis, not yours.</div>';
+  }
+
+  r.fields.forEach(f => { h += fieldHTML(g, r.id, f); });
+
+  if (r.id === "r2") {
+    const open = twistOpen(g);
+    h += '<div class="twist"><div class="twist-head"><div><div class="twist-title">Plot twist</div><div class="twist-sub">Open this only when your instructor announces it.</div></div>' +
+      '<button id="tw-toggle" class="' + (open ? '' : 'btn-pri') + '">' + (open ? 'Hide plot twist' : 'Open plot twist') + '</button></div>';
+    h += '<div class="twist-body" id="tw-body"' + (open ? '' : ' hidden') + '>';
+    h += '<div class="twist-announce">Meta (Facebook and Instagram) ad costs just went up 30%, and your email provider had a breach, so email is paused. Your budget is now $7,000 and Email must be $0. Reallocate.</div>';
+    h += '<div class="tip"><div class="box-h">What this means</div>Costs up 30% means each dollar you spend on Meta ads (part of Social Media Ads) now buys about 23% less reach than before. You have $3,000 less overall, and the money you had in Email has to go somewhere else or be cut.</div>';
+    h += '<div class="field" style="border-top:none;margin-top:0;padding-top:0"><div class="f-lbl">4. Your new $7,000 allocation (no email)</div>' +
+      '<div class="tip f-hint">Format: whole dollars in every box. Total must be exactly $7,000. Email is locked at $0.</div>' +
+      '<div style="margin-bottom:8px"><button id="tw-copy" class="btn-sm">Start from our $10,000 numbers (Email set to $0)</button></div>' +
+      budgetBox(g, "twalloc", TWIST_BUDGET) + '</div>';
+    h += fieldHTML(g, "r2", r.twistField);
+    h += '</div></div>';
+  }
+
+  h += '<div class="chk" id="chk-' + r.id + '"></div>';
+  h += '</section>';
+  return h;
+}
+
+// ---------- Group view ----------
 function groupView(g) {
-  const c = document.getElementById("content"); c.innerHTML = "";
+  const c = $("content"); c.innerHTML = "";
   const bid = loadB(g); if (!bid) { c.appendChild(picker(g)); return; }
   const b = brands.find(x => x.id === bid); if (!b) { c.appendChild(picker(g)); return; }
 
-  const bc = document.createElement("div"); bc.className = "brief";
+  const bc = document.createElement("div"); bc.className = "card brief";
   let dh = '<div class="details">';
-  b.details.forEach(x => { dh += '<div class="detail"><div class="detail-lbl">' + esc(x.l) + '</div><div>' + esc(x.v) + '</div></div>'; });
+  b.details.forEach(x => { dh += '<div class="detail' + (x.l === "Key challenge" ? ' key' : '') + '"><div class="detail-lbl">' + esc(x.l) + '</div><div>' + esc(x.v) + '</div></div>'; });
   dh += '</div>';
-  bc.innerHTML = '<div class="brief-lbl">Your brand brief · ' + esc(g.toUpperCase()) + '</div><div class="brief-name">' + esc(b.name) + '</div><div class="brief-tag">' + esc(b.tag) + '</div>' + dh + '<button id="relb-' + g + '" style="margin-top: 12px; font-size: 11px; padding: 4px 10px;">Change brand</button>';
+  bc.innerHTML = '<div class="brief-top"><div><div class="eyebrow">Your brand brief · ' + esc(glabel(g)) + '</div><div class="brief-name">' + esc(b.name) + '</div><div class="brief-tag">' + esc(b.tag) + '</div></div>' +
+    '<button id="relb-' + g + '" class="btn-sm">Change brand</button></div>' + dh;
   c.appendChild(bc);
-  document.getElementById("relb-" + g).addEventListener("click", () => { if (confirm("Release " + b.name + "?")) { relB(g); render(); } });
+  $("relb-" + g).addEventListener("click", () => { if (confirm("Release " + b.name + "? Your typed answers stay saved.")) { relB(g); render(); } });
 
-  rounds.forEach(r => {
-    const s = document.createElement("div"); s.className = "round";
-    let h = '<div class="round-head"><h3 class="round-name">' + esc(r.name) + '</h3><span class="round-tag">' + esc(r.tag) + '</span></div><p class="round-prompt">' + esc(r.prompt) + '</p><div class="challenges">';
-    r.challenges.forEach((x, i) => { h += '<div class="ch"><span class="ch-n">' + (i + 1) + '.</span>' + esc(x) + '</div>'; });
-    h += '</div>';
-    if (r.gallery.length > 0) {
-      h += '<div class="gal">';
-      r.gallery.forEach(x => { h += '<div class="gal-card"><div class="gal-lbl">' + esc(x.l) + '</div><div class="gal-text">' + esc(x.t) + '</div></div>'; });
-      h += '</div>';
-    }
-    if (r.id === "r3") { h += '<div class="gal"><div class="gal-card"><div class="gal-lbl">Your crisis</div><div class="gal-text">' + esc(b.crisis) + '</div></div></div>'; }
-    r.fields.forEach(f => {
-      const v = load(g, r.id, f.k);
-      h += '<div class="f-lbl">' + esc(f.l) + '</div><textarea class="ans" data-r="' + r.id + '" data-k="' + f.k + '">' + esc(v) + '</textarea><div class="saved" id="sv-' + r.id + '-' + f.k + '">✓ saved</div>';
-    });
-    s.innerHTML = h; c.appendChild(s);
+  let nav = getNav(g);
+  if (!rounds.some(r => r.id === nav)) nav = "r1";
+  const nv = document.createElement("div"); nv.className = "rnav";
+  rounds.forEach((r, i) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "rnav-btn" + (nav === r.id ? " active" : "");
+    btn.setAttribute("aria-pressed", nav === r.id ? "true" : "false");
+    btn.innerHTML = '<span class="rn-n">Round ' + (i + 1) + '</span><small>' + esc(r.short) + ' · ' + r.mins + ' min</small>';
+    btn.addEventListener("click", () => { setNav(g, r.id); render(); });
+    nv.appendChild(btn);
   });
+  c.appendChild(nv);
 
-  c.querySelectorAll("textarea.ans").forEach(ta => {
+  const idx = rounds.findIndex(r => r.id === nav);
+  const r = rounds[idx];
+  const wrap = document.createElement("div");
+  wrap.innerHTML = roundHTML(g, b, r, idx);
+  c.appendChild(wrap);
+
+  // Text answers
+  wrap.querySelectorAll("textarea.ans").forEach(ta => {
     let tm;
     ta.addEventListener("input", () => {
-      const r = ta.getAttribute("data-r"), k = ta.getAttribute("data-k");
-      save(g, r, k, ta.value);
-      const sv = document.getElementById("sv-" + r + "-" + k);
+      const rr = ta.getAttribute("data-r"), k = ta.getAttribute("data-k");
+      save(g, rr, k, ta.value);
+      const sv = $("sv-" + rr + "-" + k);
       if (sv) { sv.classList.add("show"); clearTimeout(tm); tm = setTimeout(() => sv.classList.remove("show"), 1200); }
+      updateCheck(g, rr);
     });
   });
+
+  // Budget inputs
+  wrap.querySelectorAll("input.amt").forEach(inp => {
+    if (inp.disabled) return;
+    inp.addEventListener("input", () => {
+      const pre = inp.getAttribute("data-pre"), ch = inp.getAttribute("data-ch");
+      save(g, "r2", pre + "_" + ch, inp.value);
+      updateBudget(g, pre);
+      updateCheck(g, "r2");
+    });
+  });
+
+  // Round timer
+  const sBtn = $("rt-start-" + r.id), rBtn = $("rt-reset-" + r.id);
+  sBtn.addEventListener("click", () => {
+    const o = tGet(r);
+    if (o.endAt) { o.left = tLeft(o); o.endAt = null; }
+    else { if (o.left <= 0) o.left = r.mins * 60; o.endAt = Date.now() + o.left * 1000; }
+    tSet(r.id, o); paintRoundTimer(r);
+  });
+  rBtn.addEventListener("click", () => { tSet(r.id, { left: r.mins * 60, endAt: null }); paintRoundTimer(r); });
+  paintRoundTimer(r);
+
+  // Plot twist
+  if (r.id === "r2") {
+    updateBudget(g, "alloc");
+    updateBudget(g, "twalloc");
+    $("tw-toggle").addEventListener("click", () => {
+      const body = $("tw-body");
+      const willOpen = body.hidden;
+      save(g, "r2", "twistopen", willOpen ? "1" : "0");
+      render();
+      if (willOpen) { const nb = $("tw-body"); if (nb) nb.scrollIntoView({ behavior: "smooth", block: "start" }); }
+    });
+    $("tw-copy").addEventListener("click", () => {
+      const has = allocTotal(g, "twalloc").any;
+      if (has && !confirm("Replace your current plot-twist numbers with your $10,000 numbers?")) return;
+      CH.forEach(ch => { if (ch.id !== "email") save(g, "r2", "twalloc_" + ch.id, load(g, "r2", "alloc_" + ch.id)); });
+      render();
+    });
+  }
+  updateCheck(g, r.id);
 }
 
+// ---------- Instructor view ----------
+function allocLine(g, pre) {
+  const parts = [];
+  CH.forEach(c => { if (pre === "twalloc" && c.id === "email") return; const raw = load(g, "r2", pre + "_" + c.id); if (raw.trim() !== "") parts.push(c.name.split(" (")[0] + " " + (isNaN(num(raw)) ? raw : money(num(raw)))); });
+  if (!parts.length) return "";
+  const a = allocTotal(g, pre);
+  return parts.join(" · ") + "  |  Total " + (a.bad ? "?" : money(a.t));
+}
 function instructor() {
-  const c = document.getElementById("content"); c.innerHTML = "";
-  const p = document.createElement("div"); p.className = "ins-panel";
-  let h = '<div class="ins-head">Instructor view · peek at all groups</div><div class="rsel">';
-  rounds.forEach(r => { h += '<button class="rbtn ' + (insR === r.id ? "active" : "") + '" data-r="' + r.id + '">' + esc(r.name.split(" · ")[0]) + '</button>'; });
+  const c = $("content"); c.innerHTML = "";
+  const p = document.createElement("div"); p.className = "card ins-panel";
+  let h = '<div class="ins-head">Instructor view · answers saved on THIS laptop only</div><div class="rsel">';
+  rounds.forEach(r => { h += '<button class="rbtn btn-sm ' + (insR === r.id ? "active" : "") + '" data-r="' + r.id + '">' + esc(r.name.split(" · ")[0]) + '</button>'; });
   h += '</div>';
   const r = rounds.find(x => x.id === insR);
-  h += '<div style="font-size: 13px; color: var(--coral-text); margin-bottom: 12px; font-weight: 500;">' + esc(r.name) + '</div>';
+  h += '<div style="font-size: 16px; font-weight: 700; margin-bottom: 12px;">' + esc(r.name) + '</div>';
+  const flds = r.id === "r2" ? r.fields.concat([r.twistField]) : r.fields;
   groups.forEach(g => {
     const bid = loadB(g.id); const b = brands.find(x => x.id === bid);
     h += '<div class="prev"><div class="prev-t">' + esc(g.label + (b ? " · " + b.name : " · (no brand)")) + '</div>';
     let any = false;
-    r.fields.forEach(f => {
+    if (r.id === "r2") {
+      const a1 = allocLine(g.id, "alloc"), a2 = allocLine(g.id, "twalloc");
+      if (a1) { any = true; h += '<div class="prev-c"><strong>$10,000 allocation:</strong> ' + esc(a1) + '</div>'; }
+      if (a2) { any = true; h += '<div class="prev-c"><strong>Plot twist $7,000 allocation:</strong> ' + esc(a2) + '</div>'; }
+    }
+    flds.forEach(f => {
       const v = load(g.id, r.id, f.k);
-      if (v && v.trim()) { any = true; h += '<div class="prev-c"><strong style="color:var(--accent-dark);font-weight:500">' + esc(f.l) + ':</strong> ' + esc(v) + '</div>'; }
+      if (v && v.trim()) { any = true; h += '<div class="prev-c"><strong>' + esc(f.l) + ':</strong> ' + esc(v) + '</div>'; }
     });
     if (!any) h += '<div class="prev-e">No answers yet.</div>';
     h += '</div>';
@@ -438,16 +862,21 @@ function instructor() {
 }
 
 function render() { renderTabs(); if (active === "ins") instructor(); else groupView(active); }
-function fmt(s) { return Math.floor(s/60).toString().padStart(2,"0") + ":" + Math.floor(s%60).toString().padStart(2,"0"); }
-function tick() { if (st.running) { const e = st.elapsed + (Date.now() - st.start)/1000; document.getElementById("timer").textContent = fmt(e); } }
 
-document.getElementById("btn-timer").addEventListener("click", () => {
-  if (st.running) { st.elapsed += (Date.now() - st.start)/1000; st.running = false; document.getElementById("btn-timer").textContent = "▶ Start timer"; }
-  else { st.start = Date.now(); st.running = true; document.getElementById("btn-timer").textContent = "⏸ Pause"; }
+// ---------- Class elapsed timer ----------
+function tick() {
+  if (st.running) { const e = st.elapsed + (Date.now() - st.start) / 1000; $("timer").textContent = fmt(e); }
+  if (active !== "ins") { const nav = getNav(active); const r = rounds.find(x => x.id === nav); if (r) paintRoundTimer(r); }
+}
+
+$("btn-timer").addEventListener("click", () => {
+  if (st.running) { st.elapsed += (Date.now() - st.start) / 1000; st.running = false; $("btn-timer").textContent = "Start"; }
+  else { st.start = Date.now(); st.running = true; $("btn-timer").textContent = "Pause"; }
 });
-document.getElementById("btn-reset").addEventListener("click", () => { st.elapsed = 0; st.start = Date.now(); document.getElementById("timer").textContent = "00:00"; });
-document.getElementById("btn-clear").addEventListener("click", () => {
-  if (active !== "ins" && confirm("Clear all answers AND release brand for " + active.toUpperCase() + "?")) { clearGroup(active); render(); }
+$("btn-reset").addEventListener("click", () => { st.elapsed = 0; st.start = Date.now(); $("timer").textContent = "00:00"; });
+$("btn-clear").addEventListener("click", () => {
+  if (active === "ins") { alert("Pick a group tab first. This button clears that group's answers and brand."); return; }
+  if (confirm("Clear all answers AND release the brand for " + glabel(active) + "? This cannot be undone.")) { clearGroup(active); render(); }
 });
 
 render();
